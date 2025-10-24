@@ -88,7 +88,7 @@
                     Margin="10" TextColor="black"/>
 
             <Picker x:Name="pickerTorneo" SelectedIndexChanged="pickerTorneo_SelectedIndexChanged"  FontSize="16"
-               ItemsSource="{Binding oSeleccionarTorneoModel.listaTorneoModel } " Title="- SELECCIONA EL TORNEO -"
+               ItemsSource="{Binding oSeleccionarTorneoModel.listaTorneoModel } " Title="- SELECCIONA EL TORNEO. -"
                     SelectedItem="{Binding oSeleccionarTorneoModel.nombreTorneoModel}"
                     Margin="10" TextColor="black"/>
 
