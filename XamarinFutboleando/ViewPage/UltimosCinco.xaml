@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title="ULTIMOS CINCO JUEGOS"         
+             x:Class="XamarinFutboleando.ViewPage.UltimosCinco">
+    <ContentPage.Content>
+            <StackLayout BackgroundColor="LightYellow" >
+                <!--<Frame  BackgroundColor="Black" BorderColor="Gold"  CornerRadius="10" HasShadow="True" HeightRequest="20" Margin="3,5,3,0" >
+                    <Grid ColumnDefinitions ="12*,2*,2*,2*,2*,2*,2*" >
+                        <Label Text="EQUIPOS" Grid.Column="0" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="Start"/>
+                        <Label Text="PTOS" Grid.Column="1" FontAttributes="Bold" TextColor="White" FontSize="12" />
+                        <Label Text="ULT." Grid.Column="2" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="Center"/>
+                        <Label Text="J2" Grid.Column="3" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="End"/>
+                        <Label Text="J3" Grid.Column="4" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="End"/>
+                        <Label Text="J4" Grid.Column="5" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="End"/>
+                        <Label Text="J5" Grid.Column="6" FontAttributes="Bold" TextColor="White" FontSize="12" HorizontalTextAlignment="End"/>
+
+                    </Grid>
+                </Frame>-->
+
+            <Grid ColumnDefinitions ="12*,4*,2*,2*,2*,2*,2*" Margin="5,10,5,0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Label Text="EQUIPOS" Grid.Column="0" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Start"/>
+                <Label Text="PTOS" Grid.Column="1" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="ULT." Grid.Column="2" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="J2" Grid.Column="3" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="J3" Grid.Column="4" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="J4" Grid.Column="5" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="J5" Grid.Column="6" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <BoxView  Grid.ColumnSpan="7" Grid.Column="0" Grid.Row="1" HeightRequest="2" BackgroundColor="DodgerBlue"/>
+            </Grid>
+
+            <ScrollView BindingContext="{Binding oUltimosCincoModel}" >
+
+                    <RefreshView IsRefreshing="{Binding IsLoadingUltimosCincoModel}" x:Name="lstUltimosCinco">
+                         <CollectionView ItemsSource="{Binding listaUltimosCincoModel}" Margin="5,5,5,0"   >
+
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="5"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate >
+                                <DataTemplate >
+
+                                    <Grid >
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="12*"/>
+                                            <ColumnDefinition Width="4*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <!--<ColumnDefinition Width="*"/>-->
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Label Text="{Binding nombre}" Grid.Column="0" Grid.Row="0" TextColor="Black" FontAttributes="Bold"
+                                FontSize="10" HorizontalTextAlignment="Start" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding puntos}" Grid.Column="1" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding ultimo}" Grid.Column="2" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding c2}" Grid.Column="3" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding c3}" Grid.Column="4" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding c4}" Grid.Column="5" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                    <Label Text="{Binding c5}" Grid.Column="6" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                                        <BoxView  Grid.ColumnSpan="7" Grid.Column="0" Grid.Row="1" HeightRequest="1" BackgroundColor="Red"/>
+                                    </Grid>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </RefreshView>
+
+
+                </ScrollView>
+
+            </StackLayout>
+
+    </ContentPage.Content>
+</ContentPage>

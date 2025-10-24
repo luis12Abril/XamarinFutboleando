@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.Comunicados">
+    <ContentPage.Content>
+        <StackLayout  BackgroundColor="Teal">
+
+            <Frame BackgroundColor="Black" BorderColor="Gold" CornerRadius="10" HasShadow="True" HeightRequest="30" Margin="5,0,5,0">
+                <Grid ColumnDefinitions ="*" >
+                    <Label Text="COMUNICADOS DEL TORNEO"   Grid.Column="0" FontAttributes="Bold"  TextColor="White" FontSize="16" HorizontalTextAlignment="Center"/>
+                    <!--<Label Text="COMUNICADO" Grid.Column="1" FontAttributes="Bold"  TextColor="White" FontSize="16" />-->
+                  
+                </Grid>
+            </Frame>
+
+
+            <ScrollView BindingContext="{Binding oComunicadoModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingComunicadosModel}" x:Name="lstComunicado">
+                    <CollectionView ItemsSource="{Binding listaComunicadoModel}" Margin="5"   >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="4"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+
+                                <Frame BackgroundColor="Seashell"  CornerRadius="10" HasShadow="True">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <!--<ColumnDefinition Width="2*"/>-->
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition  Height="Auto"/>
+                                            <RowDefinition  Height="Auto"/>
+                                            <RowDefinition  Height="Auto"/>
+                                            <!--<RowDefinition  Height="Auto"/>-->
+
+                                        </Grid.RowDefinitions>
+
+                                        <Label Text="{Binding fechacomunicadocadena}" Grid.Column="0" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="End"/>
+                                        <Label Text="{Binding comunicadocorto}" Grid.Column="0" Grid.Row="1" TextColor="Black" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding comunicadolargo}" Grid.Column="0" Grid.Row="2" TextColor="Black" FontAttributes="Bold" FontSize="16"
+                                              />
+                                        <!--<Button Text="Ver Mas" Grid.Column="0" Grid.Row="3" BackgroundColor="teal" HeightRequest="40" FontSize="14" 
+                                                TextColor="White" x:Name="btnVerMasComunicado"  Clicked="btnVerMasComunicado_Clicked" CornerRadius="10" HorizontalOptions="End" />-->
+
+                                    </Grid>
+
+                                </Frame>
+
+
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

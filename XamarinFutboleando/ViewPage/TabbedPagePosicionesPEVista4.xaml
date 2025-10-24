@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title="Vista 3"   
+             x:Class="XamarinFutboleando.ViewPage.TabbedPagePosicionesPEVista4">
+    <ContentPage.Content>
+        <StackLayout BackgroundColor= "LightYellow" >
+           
+            <Grid ColumnDefinitions = "*,6*,*,*,*,*,*,*,*,*,*,*" Margin="5,20,5,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Label Text="#" Grid.Column="0" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="EQUIPOS" Grid.Column="1" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Start" />
+                <Label Text="JJ" Grid.Column="2" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="JG" Grid.Column="3" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="JP" Grid.Column="4" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="JE" Grid.Column="5" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="EG" Grid.Column="6" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="GF" Grid.Column="7" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="GC" Grid.Column="8" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="DG" Grid.Column="9" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="PE" Grid.Column="10" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+                <Label Text="PT" Grid.Column="11" FontAttributes="Bold" TextColor="Black" FontSize="12" HorizontalTextAlignment="Center"/>
+
+                <BoxView  Grid.ColumnSpan="12" Grid.Column="0" Grid.Row="1" HeightRequest="2" BackgroundColor="DodgerBlue"/>
+            </Grid>
+
+            <ScrollView BindingContext="{Binding oEquipoModel}" >
+
+                <RefreshView IsRefreshing="{Binding IsLoadingEquipoModel}" x:Name="lstEquipo">
+                    <CollectionView ItemsSource="{Binding listaEquipoModel}" Margin="5,5,5,0"   >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="4"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate >
+                            <DataTemplate >
+
+                                <Grid  ColumnDefinitions = "*,6*,*,*,*,*,*,*,*,*,*,*" >
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Label Text="{Binding posicion}" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" TextColor="Blue" FontAttributes="Bold"
+ HorizontalTextAlignment="Center" VerticalTextAlignment="Start" FontSize="10"/>
+                                    <Label Text="{Binding nombre}" Grid.Column="1" Grid.Row="0" TextColor="Black" FontAttributes="Bold"  FontSize="12" />
+                                    <Label Text="{Binding jugados}" Grid.Column="2" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding ganados}" Grid.Column="3" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding perdidos}" Grid.Column="4" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding empatados}" Grid.Column="5" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding empatadosganados}" Grid.Column="6" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding golesfavor}" Grid.Column="7" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding golescontra}" Grid.Column="8" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding diferenciagoles}" Grid.Column="9" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding puntosextras}" Grid.Column="10" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    <Label Text="{Binding puntos}" Grid.Column="11" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="12"  HorizontalTextAlignment="Center"/>
+                                    
+                                    <BoxView  Grid.ColumnSpan="11" Grid.Column="1" Grid.Row="1" HeightRequest="1" BackgroundColor="Tomato"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+
+            </ScrollView>
+
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

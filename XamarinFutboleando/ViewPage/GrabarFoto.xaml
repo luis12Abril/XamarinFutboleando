@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="XamarinFutboleando.ViewPage.GrabarFoto">
+    <ContentPage.Content>
+        <StackLayout>
+            <Label  VerticalOptions="Center" Text="ID EQUIPO: " Margin="5,0,0,0" TextColor="Black" FontAttributes="Bold" />
+            <Entry  Text="{ Binding oFotoEquipoCLS.idequipo }"  PlaceholderColor="red" Placeholder="Id Equipo"  x:Name="lblIdEquipo"/>
+            <Label Text="Seleccione una imagen"/>
+            <Image HeightRequest="150" Source="{ Binding oFotoEquipoModel.Imagen }">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="tabPreviewImage" Tapped="tabPreviewImage_Tapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand">
+                <Button Text="GuardarFoto" x:Name="btnGuardarFoto" Clicked="btnGuardarFoto_Clicked" BackgroundColor="GreenYellow" CornerRadius="10"/>
+
+            </StackLayout>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

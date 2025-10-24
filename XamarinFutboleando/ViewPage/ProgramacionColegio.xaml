@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.ProgramacionColegio">
+    <ContentPage.Content>
+        <StackLayout  BackgroundColor="Teal">
+
+            <Picker x:Name="pickerArbitro" SelectedIndexChanged="pickerArbitro_SelectedIndexChanged" 
+                Title="-- SELECCIONE UN ARBITRO --" ItemsSource="{Binding  oProgramacionColegioModel.listaArbitroModel }"
+                    SelectedItem="{Binding oProgramacionColegioModel.nombreArbitroModel}"
+                    Margin="2" TextColor="White" FontSize="16"
+                    />
+
+            <ScrollView BindingContext="{Binding oProgramacionColegioModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingProgramacionColegioModel}" x:Name="lstProgramacionColegio1">
+
+                    <CollectionView ItemsSource="{Binding listaProgramacionColegioModel}" Margin="5"   >
+              
+             
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="8"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+
+                                <Frame BackgroundColor = "{Binding colorjuego}" BorderColor="Gold" CornerRadius="10" HasShadow="True">
+                                   
+                                    
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>                                                                                      
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Label Text="{Binding nombreappaterno}" Grid.Column="0" Grid.Row="0"  TextColor="Black"  FontAttributes="Bold" FontSize="16"  HorizontalOptions="End"/>
+
+                                        <Label Text="{Binding fjuegocolegiocadena}" Grid.Column="0" Grid.Row="1"  TextColor="Black" FontAttributes="Bold" FontSize="16"  HorizontalOptions="End"/>
+
+                                        <Label Text="{Binding equipo01colegio}" Grid.Column="0" Grid.Row="2" TextColor="Black" FontAttributes="Bold" FontSize="16"/>
+
+                                        <Label Text="{Binding equipo02colegio}" Grid.Column="0" Grid.Row="3" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                                        <Label Text="{Binding campocolegio}" Grid.Column="0" Grid.Row="4" TextColor="Black" FontAttributes="Bold" FontSize="16"/>
+                                        
+                                        <Label Text="{Binding comentario}" Grid.Column="0" Grid.Row="5" TextColor="Black" FontAttributes="Bold" FontSize="16" LineBreakMode="TailTruncation"/>
+
+                                        <Button Text="Cedula" Grid.Column="0" Grid.Row="6" BackgroundColor="teal" FontSize="16" 
+                                                TextColor="White" x:Name="Cedula" Clicked="Cedula_Clicked" CornerRadius="10" HorizontalOptions="End"/>
+
+
+
+
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+               
+            </ScrollView>
+           
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

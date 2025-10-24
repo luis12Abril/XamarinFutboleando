@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:paginas="clr-namespace:XamarinFutboleando.ViewPage"
+             Title="TABLA DE POSICIONES"
+             x:Class="XamarinFutboleando.ViewPage.TabbedPagePosiciones">
+    <TabbedPage.Children >
+        <paginas:TabbedPagePosicionesVista3/>
+        <paginas:TabbedPagePosicionesVista2/>       
+        <!--<paginas:Posiciones/>-->
+        <paginas:TabbedPagePosicionesPEVista4/>
+        <paginas:TabbedPagePosicionesPEVista5/>
+    </TabbedPage.Children>
+</TabbedPage>

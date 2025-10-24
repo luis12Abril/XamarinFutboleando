@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.Equipos">
+    <ContentPage.Content>
+        <StackLayout  BackgroundColor="Teal">
+
+
+            <!--oEquipoModel viene del Posiciones.xaml.cs-->
+            <!--listaEquipoModel viene del EquipoModel.cs-->
+            <ScrollView BindingContext="{Binding oEquipoModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingEquipoPralModel}" x:Name="refreshEquipo">
+                    <CollectionView ItemsSource="{Binding listaEquipoModel}" Margin="5"   >
+
+                       
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="8"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor="LightBlue"  CornerRadius="10" HasShadow="True" BorderColor="red">
+
+                                    <Grid ColumnDefinitions="*" RowDefinitions="200,Auto,Auto,Auto,Auto">
+                                        <!--<Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                                                                      
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="200"/>
+                                            <RowDefinition auto/>
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                            <RowDefinition Height="40"/>
+                                        </Grid.RowDefinitions>-->
+
+                                        <Frame BorderColor="blue"  VerticalOptions="Center" Padding="10" BackgroundColor="LemonChiffon"  
+                                        CornerRadius="10" HasShadow="True" HeightRequest="190" >
+                                            <Image Grid.Column="0" Grid.Row="0"  Source="{Binding fotolistview}" Aspect="Fill"/>
+
+                                        </Frame>
+
+
+                                        <Image Grid.Column="0" Grid.Row="0"  Source="{Binding fotolistview}" Aspect="Fill"/>
+                                        <Label Text="{Binding nombre}" Grid.Column="0" Grid.Row="1" TextColor="Black" FontAttributes="Bold"
+                                               HorizontalTextAlignment="Center" FontSize="20"/>
+
+                                        <Label Text="{Binding promedioedad, StringFormat='PROMEDIO DE EDAD: {0}'}" Grid.Column="0" Grid.Row="2" TextColor="Black" FontAttributes="Bold" FontSize="16"/>
+                                        <Label Text="{Binding representante, StringFormat='REPRESENTANTE: {0}'}" Grid.Column="0" Grid.Row="3" TextColor="Black" FontAttributes="Bold" FontSize="16"/>
+
+                                        <Button Text="Ver Mas" Grid.Column="0" Grid.Row="4" BackgroundColor="teal" BorderColor="Red" TextColor="White" x:Name="btnVerMas" Clicked="btnVerMas_Clicked"
+                                                CornerRadius="10" HorizontalOptions="End" FontSize="16" />
+
+
+                                    </Grid>
+
+                                </Frame>
+                               
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                   
+                </RefreshView>
+               
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

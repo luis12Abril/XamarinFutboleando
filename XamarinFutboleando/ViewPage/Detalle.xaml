@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+              BackgroundColor="GhostWhite"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title=""
+             x:Class="XamarinFutboleando.ViewPage.Detalle">
+
+    <ContentPage.Content >
+        <StackLayout BackgroundColor="DodgerBlue">     
+            <ScrollView BindingContext="{Binding oPublicidadModel}">
+                <RefreshView IsRefreshing="{Binding oPublicidadModel.IsLoadingModel}" x:Name="lstPublicidad">
+
+                    <CollectionView ItemsSource="{Binding listaPublicidadModel}" Margin="5" >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <!--Seashell-->
+                                <Frame BorderColor="#198754"  VerticalOptions="Center" Padding="10" BackgroundColor="LemonChiffon"  
+                                        CornerRadius="10" HasShadow="True" HeightRequest="270" >
+                                    <Image Source="{Binding fotopublicidad}"
+                                           Aspect="Fill"  />
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+
+                    </CollectionView>
+
+
+
+                </RefreshView>
+            </ScrollView>
+        </StackLayout>
+
+
+    </ContentPage.Content>
+</ContentPage>

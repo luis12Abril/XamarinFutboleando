@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage xmlns="http://xamarin.com/schemas/2014/forms"
+              
+                 xmlns:paginas="clr-namespace:XamarinFutboleando.ViewPage"
+                   
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 x:Class="XamarinFutboleando.ViewPage.MaestroDetalle">
+
+    <FlyoutPage.Flyout>
+        <paginas:Menu></paginas:Menu>
+    </FlyoutPage.Flyout>
+
+    <FlyoutPage.Detail>
+        <NavigationPage x:Name="Navegando">
+            <x:Arguments>
+                <paginas:Detalle></paginas:Detalle>
+            </x:Arguments>
+        </NavigationPage>
+    </FlyoutPage.Detail>
+
+
+<!--<MasterDetailPage.Master>
+        <paginas:Menu></paginas:Menu>
+    </MasterDetailPage.Master>
+
+    <MasterDetailPage.Detail>
+        <NavigationPage x:Name="Navegando">
+            <x:Arguments>
+                <paginas:Detalle></paginas:Detalle>
+            </x:Arguments>
+        </NavigationPage>
+    </MasterDetailPage.Detail>-->
+
+</FlyoutPage>
+
+<!--xmlns:paginas="clr-namespace:TerceroXamarinLicito.View_Page"-->

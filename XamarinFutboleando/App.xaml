@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="XamarinFutboleando.App">
+    <Application.Resources>
+        <x:String x:Key="GetUsuario">http://bato1970-001-site4.btempurl.com/api/Usuario</x:String>
+        <x:String x:Key="GetTipoUsuario">http://bato1970-001-site4.btempurl.com/api/TipoUsuario</x:String>
+        <x:String x:Key="GetJugador">http://bato1970-001-site4.btempurl.com/api/Jugador</x:String>
+        <x:String x:Key="GetEquipo">http://bato1970-001-site4.btempurl.com/api/Equipo</x:String>
+        <x:String x:Key="GetGoleador">http://bato1970-001-site4.btempurl.com/api/Goleador</x:String>
+        <x:String x:Key="GetCumpleañero">http://bato1970-001-site4.btempurl.com/api/Cumpleañero</x:String>
+        <x:String x:Key="GetComunicado">http://bato1970-001-site4.btempurl.com/api/Comunicado</x:String>
+        <x:String x:Key="GetJuegosdelEquipo">http://bato1970-001-site4.btempurl.com/api/JuegosdelEquipo</x:String>
+        <x:String x:Key="GetJornada">http://bato1970-001-site4.btempurl.com/api/Jornada</x:String>
+        <x:String x:Key="GetGolesdelJuego">http://bato1970-001-site4.btempurl.com/api/GolesdelJuego</x:String>
+        <x:String x:Key="GetComentario">http://bato1970-001-site4.btempurl.com/api/Comentario</x:String>
+        <x:String x:Key="GetEstado">http://bato1970-001-site4.btempurl.com/api/Estado</x:String>
+        <x:String x:Key="GetMunicipio">http://bato1970-001-site4.btempurl.com/api/Municipio</x:String>
+        <x:String x:Key="GetLiga">http://bato1970-001-site4.btempurl.com/api/Liga</x:String>
+        <x:String x:Key="GetTorneo">http://bato1970-001-site4.btempurl.com/api/Torneo</x:String>
+        <x:String x:Key="GetTorneoSumaVisitasTorneoCelular">http://bato1970-001-site4.btempurl.com/api/Torneo/GetSumaVisitasTorneoCelular</x:String>
+        <x:String x:Key="GetFotoEquipo">http://bato1970-001-site4.btempurl.com/api/FotoEquipo</x:String>
+        <x:String x:Key="GetSeleccionaTorneo">http://bato1970-001-site4.btempurl.com/api/SeleccionaTorneo</x:String>
+        <x:String x:Key="GetPublicidad">http://bato1970-001-site4.btempurl.com/api/Publicidad</x:String>
+        <x:String x:Key="GetDondefueronlosgoles">http://bato1970-001-site4.btempurl.com/api/Dondefueronlosgoles</x:String>
+        <x:String x:Key="GetProgramacionColegio">http://bato1970-001-site4.btempurl.com/api/ProgramacionColegio</x:String>
+        <x:String x:Key="GetArbitroColegio">http://bato1970-001-site4.btempurl.com/api/ArbitroColegio</x:String>
+        <x:String x:Key="GetColegio">http://bato1970-001-site4.btempurl.com/api/Colegio</x:String>
+        <x:String x:Key="GetJugadoresPorAño">http://bato1970-001-site4.btempurl.com/api/JugadoresPorAño</x:String>
+        <x:String x:Key="GetUltimosCinco">http://bato1970-001-site4.btempurl.com/api/UltimosCinco</x:String>
+        <!--<x:String x:Key="GetPublicidad">http://bato1970-001-site1.btempurl.com/api/Publicidad</x:String>-->
+        <!--<x:String x:Key="GetPublicidad">http://labt70-001-site1.ctempurl.com/api/Publicidad</x:String>-->
+        <!--<x:String x:Key="GetUsuario">http://bato70-001-site1.etempurl.com/api/Usuario</x:String>-->
+    </Application.Resources>
+</Application>

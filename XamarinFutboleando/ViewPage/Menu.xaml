@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
+               BackgroundColor="GhostWhite"
+             Title="Menu"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"                    
+             x:Class="XamarinFutboleando.ViewPage.Menu">
+    
+    <ContentPage.Content>
+        <StackLayout Padding="10" BackgroundColor="FloralWhite">
+            <Label Text="{Binding nombreTorneo}" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="20" 
+                    TextColor="Black" />
+            <BoxView HeightRequest="2"  BackgroundColor="#198754"/>
+
+            <!--<CollectionView ItemsSource="{Binding listaMenu}" SelectionMode="Single" x:Name="CollectionMenu" SelectionChanged="CollectionMenu_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Grid.Column="0" Grid.Row="0" Orientation="Horizontal" HorizontalOptions="Start">
+                            <Image Source="{Binding nombreicono}"/>
+                            <Label Text="{Binding nombreitem}" VerticalOptions="Center" TextColor="Black" FontAttributes="Bold"  FontSize="16"/>
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>              
+                                
+            </CollectionView>-->            
+            
+            <ListView ItemsSource="{Binding listaMenu}" Margin="0,15" x:Name="lstMenu" ItemTapped="lstMenu_ItemTapped">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <StackLayout Grid.Column="0" Grid.Row="0" Orientation="Horizontal" HorizontalOptions="Start">
+                                    <!--<Image Source="{Binding nombreicono}"/>-->
+                                    <Label Text="{Binding nombreitem}" VerticalOptions="Center" TextColor="Black" FontAttributes="Bold"  FontSize="16"/>
+                                </StackLayout>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

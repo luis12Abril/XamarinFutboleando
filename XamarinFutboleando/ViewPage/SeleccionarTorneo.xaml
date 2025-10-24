@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.SeleccionarTorneo">
+    <ContentPage.Content>
+        <StackLayout BackgroundColor="White">
+
+            <ScrollView BindingContext="{Binding oSeleccionarTorneoModel}">
+                <RefreshView IsRefreshing="{Binding IsLoadingModelSeleccionarTorneo}">
+                    <StackLayout>
+
+                        <Label Text="SELECCIONA TU TORNEO" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" TextColor="Blue" FontAttributes="Bold" FontSize="26"
+               BackgroundColor="Yellow" HeightRequest="80"  />
+                        <BoxView   HeightRequest="2" BackgroundColor="red" Margin="0,-6,0,26" />
+
+                        <!--<Frame BackgroundColor="LightGoldenrodYellow" BorderColor="#198754" CornerRadius="10" HasShadow="True" HeightRequest="30" Margin="5,10,5,0" Padding="0,10,0,10">
+                            <Label Text="SELECCIONA TU TORNEO" TextColor="Black" FontSize="16"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+
+                        </Frame>-->
+
+                        <Picker x:Name="pickerEstado" SelectedIndexChanged="pickerEstado_SelectedIndexChanged"  FontSize="16"  FontAttributes="Bold"
+                    ItemsSource="{Binding listaEstadoModel } " Title="-- SELECCIONA EL ESTADO --"
+                    SelectedItem="{Binding nombreEstadoModel}"
+                    Margin="10" TextColor="black" />
+
+                        <Picker x:Name="pickerMunicipio" SelectedIndexChanged="pickerMunicipio_SelectedIndexChanged"  FontSize="16"  FontAttributes="Bold"
+                     ItemsSource="{Binding listaMunicipioModel } " Title="-- SELECCIONA EL MUNICIPIO --"
+                    SelectedItem="{Binding nombreMunicipioModel}"
+                    Margin="10" TextColor="black"/>
+
+                        <Picker x:Name="pickerLiga" SelectedIndexChanged="pickerLiga_SelectedIndexChanged" FontSize="16" FontAttributes="Bold"
+                    ItemsSource="{Binding listaLigaModel } " Title="-- SELECCIONA LA LIGA --"
+                    SelectedItem="{Binding nombreLigaModel}"
+                    Margin="10" TextColor="black"/>
+
+                        <Picker x:Name="pickerTorneo" SelectedIndexChanged="pickerTorneo_SelectedIndexChanged"  FontSize="16"  FontAttributes="Bold"
+                    ItemsSource="{Binding listaTorneoModel } " Title="-- SELECCIONA EL TORNEO --"
+                    SelectedItem="{Binding nombreTorneoModel}"
+                    Margin="10" TextColor="black"/>
+
+                        <!--<Label Text="{Binding nombreUsuarioModelo}" TextColor="Black" FontSize="14" FontAttributes="Bold" Background="silver"/>-->
+
+                        <Button Text="Ver Torneo" BackgroundColor="Yellow" BorderColor="Green" BorderWidth="2" TextColor="Blue" x:Name="btnVerTorneo" Clicked="btnVerTorneo_Clicked" 
+                    CornerRadius="10" HorizontalOptions="End" Margin="10" HeightRequest="50" FontAttributes="Bold"/>
+                        <Label Text="v1.72" HorizontalOptions="End" Margin="10,20,10,10" FontAttributes="Bold"/>
+
+                        <Frame BackgroundColor="WhiteSmoke"  BorderColor="#198754" CornerRadius="10" HasShadow="True" HeightRequest="110" Margin="5,0,5,20" Padding="0,10,0,10">
+                            <StackLayout>
+                                <Label Text="e-mail: admin@futboleando.com.mx" TextColor="Black" FontSize="16"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Label Text="Visita https://futboleando.com.mx" TextColor="Black" FontSize="14" Margin="10"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Label Text="PIDE TU TORNEO!   " TextColor="Black" FontSize="14" Margin="10"
+                                       FontAttributes="Bold" HorizontalTextAlignment="End" VerticalTextAlignment="Center" />
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+
+                </RefreshView>
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
+
+
+<!--<Frame BackgroundColor="PaleGoldenrod" BorderColor="Gold" CornerRadius="10" HasShadow="True" HeightRequest="30" Margin="5,10,5,0" Padding="0,10,0,10">
+                <Label Text="SELECCIONA TU TORNEO" TextColor="Black" FontSize="16"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+
+            </Frame>
+
+            <Picker x:Name="pickerEstado" SelectedIndexChanged="pickerEstado_SelectedIndexChanged"  FontSize="16"
+               ItemsSource="{Binding oSeleccionarTorneoModel.listaEstadoModel } " Title="- SELECCIONA EL ESTADO -"
+                    SelectedItem="{Binding oSeleccionarTorneoModel.nombreEstadoModel}"
+                    Margin="10" TextColor="black" /> -->
+
+<!-- <Picker x:Name="pickerMunicipio" SelectedIndexChanged="pickerMunicipio_SelectedIndexChanged"  FontSize="16"
+               ItemsSource="{Binding oSeleccionarTorneoModel.listaMunicipioModel } " Title="- SELECCIONA EL MUNICIPIO -"
+                    SelectedItem="{Binding oSeleccionarTorneoModel.nombreMunicipioModel}"
+                    Margin="10" TextColor="black"/>
+
+            <Picker x:Name="pickerLiga" SelectedIndexChanged="pickerLiga_SelectedIndexChanged" FontSize="16"
+               ItemsSource="{Binding oSeleccionarTorneoModel.listaLigaModel } " Title="- SELECCIONA LA LIGA -"
+                    SelectedItem="{Binding oSeleccionarTorneoModel.nombreLigaModel}"
+                    Margin="10" TextColor="black"/>
+
+            <Picker x:Name="pickerTorneo" SelectedIndexChanged="pickerTorneo_SelectedIndexChanged"  FontSize="16"
+               ItemsSource="{Binding oSeleccionarTorneoModel.listaTorneoModel } " Title="- SELECCIONA EL TORNEO -"
+                    SelectedItem="{Binding oSeleccionarTorneoModel.nombreTorneoModel}"
+                    Margin="10" TextColor="black"/>
+
+            <Button Text="Ver Torneo" BackgroundColor="#198754" BorderColor="Gold" TextColor="White" x:Name="btnVerTorneo" Clicked="btnVerTorneo_Clicked" 
+                    CornerRadius="10" HorizontalOptions="End" Margin="10"/>
+
+            <Frame BackgroundColor="Azure"  BorderColor="Gold" CornerRadius="10" HasShadow="True" HeightRequest="110" Margin="5,110,5,20" Padding="0,10,0,10">
+                <StackLayout>
+                    <Label Text="CONTACTO: admin@futboleando.com.mx" TextColor="Black" FontSize="14"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Label Text="Visita https://futboleando.com.mx" TextColor="Black" FontSize="14" Margin="10"
+                                       FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    <Label Text="PIDE TU TORNEO!   " TextColor="Black" FontSize="14" Margin="10"
+                                       FontAttributes="Bold" HorizontalTextAlignment="End" VerticalTextAlignment="Center" />
+                </StackLayout>
+            </Frame>-->
+    
+    

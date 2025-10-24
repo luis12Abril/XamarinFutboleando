@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.Juegos">
+    <ContentPage.Content>
+        <StackLayout  BackgroundColor="Teal">
+
+            <Picker x:Name="pickerJornada" SelectedIndexChanged="pickerJornada_SelectedIndexChanged"
+                Title="-- SELECCIONE UNA JORNADA --" ItemsSource="{Binding  oJuegosModel.listaJornadaModel }"
+                    SelectedItem="{Binding oJuegosModel.nombreJornadaModel}"
+                    Margin="2" TextColor="White" FontSize="16"
+                    />
+
+
+            <ScrollView BindingContext="{Binding oJuegosModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingJuegosModel}" x:Name="lstJuegos">
+                    <CollectionView ItemsSource="{Binding listaJuegosdelTorneoModel}" Margin="5"   >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="8"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor = "{Binding colorjuego}" BorderColor="Gold" CornerRadius="10" HasShadow="True">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <!--<RowDefinition Height="Auto"/>-->
+
+                                        </Grid.RowDefinitions>
+
+                                        <Label Text="{Binding nombrejornada}" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="12" TextColor="Black"  FontAttributes="Bold" FontSize="16"  HorizontalOptions="End"/>
+
+                                        <Label Text="{Binding equipo1}" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="8" TextColor="Black" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding golequipo1}" Grid.Column="8" Grid.Row="1" Grid.ColumnSpan="2" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="End" />
+                                        <Label Text="{Binding resequipo01}" Grid.Column="10" Grid.Row="1" Grid.ColumnSpan="2" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="End" />
+
+                                        <Label Text="{Binding equipo2}" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="8" TextColor="Black" FontAttributes="Bold" FontSize="16"/>
+                                        <Label Text="{Binding golequipo2}" Grid.Column="8" Grid.Row="2" Grid.ColumnSpan="2" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="End"/>
+                                        <Label Text="{Binding resequipo02}" Grid.Column="10" Grid.Row="2" Grid.ColumnSpan="2" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="End"/>
+
+                                        <Label Text="{Binding fechacadena}" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="7" TextColor="Black" FontAttributes="Bold" FontSize="14" HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                                        <Button Text="Ver Mas" Grid.Column="7" Grid.Row="3" Grid.ColumnSpan="5" BackgroundColor="teal" FontSize="16" 
+                                                TextColor="White" x:Name="btnVerMas" Clicked="btnVerMas_Clicked" CornerRadius="10" HorizontalOptions="End"/>
+                                        
+                                        <Label Text="CAMPO:" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3" TextColor="Black"  FontAttributes="Bold" FontSize="14"  HorizontalOptions="Start"/>
+                                        <Label Text="{Binding nombrecampo}" Grid.Column="3" Grid.Row="4" Grid.ColumnSpan="9" TextColor="Black"  FontAttributes="Bold" FontSize="14"  HorizontalOptions="Start"/>
+                                        
+                                        
+                                        <!--<Label Text="10" Grid.Column="0" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="11" Grid.Column="1" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="12" Grid.Column="2" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="13" Grid.Column="3" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="14" Grid.Column="4" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="15" Grid.Column="5" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="16" Grid.Column="6" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="17" Grid.Column="7" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="18" Grid.Column="8" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="19" Grid.Column="9" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="20" Grid.Column="10" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />
+                                        <Label Text="21" Grid.Column="11" Grid.Row="4" BackgroundColor="Red" FontSize="16" TextColor="Black" FontAttributes="Bold" />-->
+                                     
+
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

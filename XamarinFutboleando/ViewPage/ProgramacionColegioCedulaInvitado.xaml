@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding titulo}"
+             x:Class="XamarinFutboleando.ViewPage.ProgramacionColegioCedulaInvitado">
+    <ContentPage.Content>
+        
+        <StackLayout BackgroundColor="#85C1E9" >
+            <Label Text="{Binding oProgramacionColegioModel.oProgramacionColegioCLS.equipo01colegio}" Margin="10,10,10,0" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            <Label Text="vs" Margin="10,0,10,0" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            <Label Text="{Binding oProgramacionColegioModel.oProgramacionColegioCLS.equipo02colegio}" Margin="10,0,10,0" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+
+            <Frame HeightRequest="450" HasShadow="True" Margin="3" BackgroundColor="WhiteSmoke" BorderColor="Green" >
+                <ScrollView>
+                    <Editor Text="{Binding oProgramacionColegioModel.oProgramacionColegioCLS.comentario}" IsReadOnly="True" />
+                </ScrollView>
+
+            </Frame>
+
+            <!--<StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="40,40,40,40" >
+                <Button Text="REGRESAR" BackgroundColor="Salmon"  TextColor="Black" x:Name="btnRegresar" Clicked="btnRegresar_Clicked"
+                         FontSize="16" HeightRequest="50" BorderColor="Gold"  WidthRequest="150" FontAttributes="Bold"/>            </StackLayout>-->
+
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

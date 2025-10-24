@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title="Vista 3"              
+             x:Class="XamarinFutboleando.ViewPage.Posiciones">
+    <ContentPage.Content>
+        <!--Title="{Binding tituloPagina}"-->
+        <StackLayout  BackgroundColor="teal">
+
+
+            <Frame  BackgroundColor="Black" BorderColor="Gold"  CornerRadius="10" HasShadow="True" HeightRequest="30" Margin="5,0,5,0">
+                <Grid ColumnDefinitions ="*,2*,2*,2*,2*,2*,2*,2*,2*,2*" >
+                    <Label Text="" Grid.Column="0" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="J" Grid.Column="1" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="G" Grid.Column="2" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="P" Grid.Column="3" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="E" Grid.Column="4" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="EG" Grid.Column="5" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="GF" Grid.Column="6" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="GC" Grid.Column="7" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="DG" Grid.Column="8" FontAttributes="Bold" TextColor="White" FontSize="15" />
+                    <Label Text="PT" Grid.Column="9" FontAttributes="Bold" TextColor="White" FontSize="15" />
+
+                </Grid>
+            </Frame>
+            <!--oEquipoModel viene del Posiciones.xaml.cs-->
+            <!--listaEquipoModel viene del EquipoModel.cs-->
+            <ScrollView BindingContext="{Binding oEquipoModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingEquipoModel}" x:Name="lstEquipo">
+                    <CollectionView ItemsSource="{Binding listaEquipoModel}" Margin="5"   >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="4"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor="Seashell"  CornerRadius="10" HasShadow="True">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <!--<ColumnDefinition Width="*"/>-->
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Label Text="{Binding posicion}" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" TextColor="Blue" FontAttributes="Bold"
+                                               HorizontalTextAlignment="Start" VerticalTextAlignment="Center" FontSize="12"/>
+                                        <Label Text="{Binding jugados}" Grid.Column="1" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding ganados}" Grid.Column="2" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding perdidos}" Grid.Column="3" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding empatados}" Grid.Column="4" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding empatadosganados}" Grid.Column="5" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding golesfavor}" Grid.Column="6" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding golescontra}" Grid.Column="7" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding diferenciagoles}" Grid.Column="8" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding puntos}" Grid.Column="9" Grid.Row="0" TextColor="Black" FontAttributes="Bold" FontSize="15" />
+
+                                        <Label Text="{Binding nombre}" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="8" TextColor="Red" FontAttributes="Bold" />
+
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

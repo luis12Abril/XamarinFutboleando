@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+              Title="{Binding tituloPagina}"
+             x:Class="XamarinFutboleando.ViewPage.Jugadores">
+    <ContentPage.Content>
+        <StackLayout  BackgroundColor="teal">
+
+            <Picker x:Name="pickerEquipo" SelectedIndexChanged="pickerEquipo_SelectedIndexChanged"
+                Title="-- SELECCIONE UN EQUIPO --" ItemsSource="{Binding oJugadorModel.listaEquipoModel }"
+                    SelectedItem="{Binding oJugadorModel.nombreequipoModel}"
+                    Margin="10" TextColor="White" FontSize="16"
+                    />
+
+            <Frame  BackgroundColor="Black" BorderColor="Gold" CornerRadius="10" HasShadow="True" HeightRequest="28" Margin="5,0,5,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Text="#" Grid.Column="0" Grid.ColumnSpan="2" FontAttributes="Bold"  TextColor="White" FontSize="16"/>
+                    <Label Text="NOMBRE" Grid.Column="2" Grid.ColumnSpan="5" FontAttributes="Bold"  TextColor="White" FontSize="16" />
+                    <Label Text="F. NAC./AÑOS" Grid.Column="7" Grid.ColumnSpan="5" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Start" FontSize="16"/>
+
+                </Grid>
+            </Frame>
+
+            <ScrollView BindingContext="{Binding oJugadorModel}">
+
+                <RefreshView IsRefreshing="{Binding IsLoadingJugadorModel}" x:Name="lstJugador">
+                    <CollectionView ItemsSource="{Binding listaJugadorModel}" Margin="5"   >
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="4"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+
+                                <Frame BackgroundColor="Seashell"  CornerRadius="10" HasShadow="True">
+
+                                    <Grid  ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*" RowDefinitions="Auto,Auto,Auto">
+                                        <!--<Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="*" />
+                                        </Grid.RowDefinitions>-->
+
+                                        <Label Text="{Binding posicion}" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" Grid.ColumnSpan="2" TextColor="Blue" FontAttributes="Bold"
+                                             VerticalTextAlignment="Center" HorizontalTextAlignment="Center" FontSize="13"/>
+                                        <Label Text="{Binding nombreyappaterno}" Grid.Column="2" Grid.Row="0" Grid.ColumnSpan="10" TextColor="Black" 
+                                                HorizontalTextAlignment="Start" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding fnacimientocadena}" Grid.Column="2" Grid.Row="1" Grid.ColumnSpan="10" TextColor="Black" FontAttributes="Bold" 
+                                               HorizontalTextAlignment="End" FontSize="16"/>
+                                        <!--<Label Text="{Binding goles}" Grid.Column="3" Grid.Row="0" FontAttributes="Bold" HorizontalTextAlignment="End"/>-->
+
+                                        <Label Text="{Binding equipo}" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="10" TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="Start" FontSize="16"/>
+                                        <Label Text="{Binding edad}" Grid.Column="10" Grid.Row="2" Grid.ColumnSpan="2" TextColor="Black" FontAttributes="Bold" HorizontalTextAlignment="End" FontSize="16"/>
+                                                                              
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+
+
+            </ScrollView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
